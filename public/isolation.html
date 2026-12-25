@@ -3,23 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="shared.css" />
     <link rel="stylesheet" href="isolation.css" />
     <script type="module" src="./isolation.js" defer></script>
     <script type="module" src="./utils/functions.js" defer></script>
     <title>Isolate Extensions</title>
   </head>
   <body>
-    <main class="container">
-      <h1>Isolate Extensions</h1>
-      <div class="info-card">
-        <p>Start Isolation Mode to identify problematic extensions.</p>
-        <p>
-          Isolation Mode will divide your extensions into two halves and enable
-          one group at a time.
-        </p>
-        <p>After each test, you'll provide feedback on your experience with the currently enabled extensions.
-          The process will continue until one extension remains.</p>
+    <header class="top-bar">
+      <div class="brand">
+        <img src="./images/appOn_48.png" alt="" width="28" height="28" />
+        <span class="brand-name">Disable All Extensions</span>
       </div>
+      <a class="whitelist-link" href="./index.html"><span aria-hidden="true">←</span> Whitelist</a>
+    </header>
+    <main class="container">
+      <div class="intro">
+        <div>
+          <h1><span class="text-gradient">Isolate</span> Extensions</h1>
+          <p class="lead">Start Isolation Mode to identify problematic extensions.</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><strong>Split</strong> Your extensions are divided into two halves, and one group is enabled at a time.</li>
+        <li><strong>Test</strong> After each test, say if you're still having issues with the enabled extensions.</li>
+        <li><strong>Find</strong> The process continues until one extension remains.</li>
+      </ol>
       <div class="controls-container">
         <button id="isolation-btn">Start Isolation Mode</button>
         <div class="checkbox-container">
@@ -32,8 +41,7 @@
       </div>
       <div id="custom-dialog">
         <div id="dialog-box" style="display: none;">
-          <p id="dialog-message"></p>
-          <div id="extension-list"></div>
+          <div id="dialog-message" aria-live="polite"></div>
           <div id="confirm-buttons">
             <button id="confirm-yes">Yes</button>
             <button id="confirm-no">No</button>

@@ -100,6 +100,16 @@ const updateIconState = () => {
 }
 
 /**
+ * Returns the url of an extension's largest icon, or a fallback if it has none.
+ * @param {TExtension} ext
+ * @returns {string}
+ */
+const getIconUrl = (ext) => {
+  const [largestIcon] = [...(ext.icons || [])].sort((a, b) => b.size - a.size)
+  return largestIcon?.url || "./images/chrome-32.png"
+}
+
+/**
  *
  * Debounce a function with certain amount of MS
  */
@@ -120,4 +130,4 @@ function debounce(func, delay) {
 
 
 
-export {disableExtensions, enableExtensions, updateIconState, debounce, getExtensionStateById }
+export {disableExtensions, enableExtensions, updateIconState, debounce, getExtensionStateById, getIconUrl }

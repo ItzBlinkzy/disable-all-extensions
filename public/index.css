@@ -1,206 +1,190 @@
-@import url("https://fonts.googleapis.com/css?family=Roboto:400,500,700");
+/* Whitelist page only. The look shared with isolation.html is in shared.css. */
 
-:root {
-  --primary-red: rgba(255, 8, 8, 0.781);
-  --bg-color: rgba(255, 216, 216, 0.493);
-  --card-bg: rgba(255, 255, 255, 0.9);
-  --toggle-off: #50565a;
-  --toggle-on: #47cf73;
+.search-container {
+  position: relative;
+  flex: 0 1 320px;
+  min-width: 0;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+.search-container input {
+  width: 100%;
+  padding: 0.5rem 1rem 0.5rem 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  color: var(--primary-red);
-  margin: 0;
-  padding: 0;
+.search-container input::placeholder {
+  color: var(--muted);
 }
 
-body {
-  background-color: var(--bg-color);
-  font-family: "Roboto", sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
-  color: #333;
+.search-container input:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(255, 57, 57, 0.18);
 }
 
-.container {
-  max-width: 1200px;
-  margin: 2rem auto;
-  padding: 0 1rem;
+.search-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--red-dark);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  pointer-events: none;
 }
 
-h1 {
-  color: var(--primary-red);
-  margin-bottom: 1.5rem;
+.isolation-link {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: border-color 0.2s;
 }
 
-.info-card {
-  background-color: var(--card-bg);
-  border-radius: 8px;
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+.isolation-link:hover {
+  border-color: var(--red);
 }
 
-
-.info-card p + p {
-  margin-top: 0.75rem;
-}
-
-
-.extensions-section {
-  margin-top: 2rem;
+#isolation {
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--red-dark);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 #extension-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1rem;
-  padding: 1rem 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+  gap: 0.75rem;
 }
 
 .extension-item {
-  background-color: var(--card-bg);
-  border-radius: 8px;
-  padding: 1rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s,
+    box-shadow 0.4s;
+}
+
+/* Spotlight that follows the cursor (--mx / --my are set in whitelist.js). */
+.extension-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spot),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.extension-item:hover,
+.extension-item:has(:focus-visible) {
+  border-color: var(--red);
+  box-shadow: 0 10px 20px -10px rgba(200, 30, 30, 0.3);
 }
 
 .extension-item:hover {
   transform: translateY(-2px);
 }
 
+.extension-item:hover::before {
+  opacity: 1;
+}
+
 .extension-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
-  gap: 1rem;
-}
-
-.extension-info {
-  display: flex;
-  align-items: center;
   gap: 0.75rem;
-}
-
-.extension-icon {
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.extension-icon img {
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 4px;
-}
-
-.extension-name {
-  font-size: 0.95rem;
-  font-weight: 500;
-  margin: 0;
-  flex-grow: 1;
 }
 
 .toggle-pill-bw {
-  min-width: 3em;
+  flex-shrink: 0;
 }
 
+/* Visually hidden rather than display: none, so it stays keyboard accessible. */
 .toggle-pill-bw input[type="checkbox"] {
-  appearance: none;
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
 }
 
-.toggle-pill-bw input[type="checkbox"] + label {
+.toggle-pill-bw label {
   display: block;
-  position: relative;
-  width: 3em;
-  height: 1.6em;
+  width: 44px;
+  height: 24px;
+  padding: 3px;
+  border-radius: 999px;
   background: var(--toggle-off);
-  border-radius: 1em;
   cursor: pointer;
   transition: background 0.2s ease-in-out;
 }
 
-.toggle-pill-bw input[type="checkbox"]:checked + label {
+.toggle-pill-bw label::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease-in-out;
+}
+
+/* Stretches the label over the tile, so clicking anywhere on it toggles. */
+.toggle-pill-bw label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.toggle-pill-bw input:checked + label {
   background: var(--toggle-on);
 }
 
-.toggle-pill-bw input[type="checkbox"] + label:before {
-  content: "";
-  display: block;
-  width: 1.2em;
-  height: 1.2em;
-  border-radius: 50%;
-  background: #fff;
-  position: absolute;
-  left: 0.2em;
-  top: 0.2em;
-  transition: all 0.2s ease-in-out;
+.toggle-pill-bw input:checked + label::before {
+  transform: translateX(20px);
 }
 
-.toggle-pill-bw input[type="checkbox"]:checked + label:before {
-  left: 1.6em;
+.toggle-pill-bw input:focus-visible + label {
+  outline: 2px solid var(--red-dark);
+  outline-offset: 2px;
 }
 
-.item {
-  display: flex;
-  margin-top: 0 0 0 0;
-  width: auto;
-}
+@media (max-width: 560px) {
+  .isolation-hint {
+    display: none;
+  }
 
-.item p {
-  padding-top: 0.3em;
-}
+  .search-container {
+    flex: 1;
+  }
 
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5rem;
-}
-
-.search-container {
-  position: relative;
-  width: 300px;
-}
-
-.search-container input {
-  width: 100%;
-  padding: 8px 16px;
-  padding-right: 40px;
-  border: 2px solid rgba(0, 0, 0, 0.1);
-  border-radius: 6px;
-  font-size: 0.9rem;
-  transition: border-color 0.2s ease;
-}
-
-.search-container input:focus {
-  outline: none;
-  border-color: var(--primary-red);
-}
-
-.search-icon {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #666;
-  pointer-events: none;
+  .isolation-link {
+    padding: 0.35rem;
+  }
 }

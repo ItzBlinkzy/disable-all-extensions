@@ -1,3 +1,5 @@
+import { getIconUrl } from "./utils/functions.js";
+
 // Search for extensions by name.
 const searchExtensions = (searchTerm) => {
   const extensionItems = document.querySelectorAll('.extension-item');
@@ -66,12 +68,14 @@ const handleClick = async (e) => {
                 const iconContainer = document.createElement("div")
                 iconContainer.classList.add("extension-icon")
                 const iconImg = document.createElement("img")
-                iconImg.src = ext?.icons?.[0]?.url || "./images/chrome-32.png"
-                iconImg.alt = `${ext.name} icon`
+                iconImg.src = getIconUrl(ext)
+                iconImg.alt = ""
                 iconContainer.appendChild(iconImg)
 
                 const extNamePTag = document.createElement("p")
                 extNamePTag.classList.add("extension-name")
+                // Long names are cut off after two lines, show the full name on hover.
+                div.title = ext.name
                 const textToAdd = document.createTextNode(ext.name)
                 extNamePTag.appendChild(textToAdd)
 
@@ -87,6 +91,7 @@ const handleClick = async (e) => {
                 inputEl.setAttribute("type", "checkbox")
                 inputEl.setAttribute("id", ext.id)
                 inputEl.setAttribute("name", "check")
+                inputEl.setAttribute("aria-label", ext.name)
 
 
                 // If extension is in the alwaysOn array then pre-check the box
@@ -112,4 +117,13 @@ const handleClick = async (e) => {
 })()
 document.getElementById('extension-search').addEventListener('input', (e) => {
   searchExtensions(e.target.value);
+});
+
+// Move each tile's spotlight to follow the cursor.
+document.getElementById('extension-list').addEventListener('pointermove', (e) => {
+  const item = e.target.closest('.extension-item');
+  if (!item) return;
+  const { left, top } = item.getBoundingClientRect();
+  item.style.setProperty('--mx', `${e.clientX - left}px`);
+  item.style.setProperty('--my', `${e.clientY - top}px`);
 });

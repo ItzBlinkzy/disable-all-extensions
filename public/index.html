@@ -5,51 +5,53 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <script type="module" src="./whitelist.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="shared.css" />
     <link rel="stylesheet" href="index.css" />
     <title>Whitelist Extensions</title>
   </head>
   <body>
+    <header class="top-bar">
+      <div class="brand">
+        <img src="./images/appOn_48.png" alt="" width="28" height="28" />
+        <span class="brand-name">Disable All Extensions</span>
+      </div>
+      <div class="search-container">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4-4" />
+        </svg>
+        <input
+          type="text"
+          id="extension-search"
+          placeholder="Search extensions..."
+          aria-label="Search extensions"
+        >
+      </div>
+    </header>
     <main class="container">
-      <h1>Manage Your Whitelisted Extensions</h1>
-      <div class="info-card">
-        <p>
-          This page allows you to whitelist extensions and keep them running
-          <strong>Always On</strong>.
-        </p>
-        <p>
-          You can whitelist specific extensions by toggling the switch.
-        </p>
-        <p>
-          When the switch
-          is on, "<strong>Disable All Extensions</strong>" will not disable the extension.
-        </p>
-      </div>
-      <div class="info-card">
-        <p>
-          If you're encountering issues with an extension causing you problems, you can enable
-          <a href="./isolation.html"><span id="isolation">Isolation Mode</span></a>
-          to find it.
-        </p>
-      </div>
-      <section class="extensions-section">
-        <div class="section-header">
-          <h2>Extensions</h2>
-          <div class="search-container">
-            <input
-              type="text"
-              id="extension-search"
-              placeholder="Search extensions..."
-              aria-label="Search extensions"
-            >
-            <div class="search-icon">🔍</div>
-          </div>
+      <div class="intro">
+        <div>
+          <h1>Manage Your <span class="text-gradient">Whitelisted</span> Extensions</h1>
+          <p class="lead">
+            Switch an extension on to keep it <strong>Always On</strong>.
+            &ldquo;<strong>Disable All Extensions</strong>&rdquo; will not disable it.
+          </p>
         </div>
+        <a class="isolation-link" href="./isolation.html">
+          <span class="isolation-hint">Extension causing problems?</span>
+          <span id="isolation">Isolation Mode <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+      <section aria-label="Extensions">
         <div id="extension-list">
           <!-- Template for Extensions -->
           <!--
           <div class="extension-item">
             <div class="extension-content">
-              <p class="extension-name">Extension Name Here</p>
+              <div class="extension-info">
+                <div class="extension-icon"><img src="" alt=""></div>
+                <p class="extension-name">Extension Name Here</p>
+              </div>
               <div class="toggle-pill-bw">
                 <input type="checkbox" id="extensionidhere" name="check">
                 <label for="extensionidhere"></label>

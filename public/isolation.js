@@ -1,4 +1,4 @@
-import { disableExtensions, enableExtensions } from "./utils/functions.js";
+import { disableExtensions, enableExtensions, getIconUrl } from "./utils/functions.js";
 
 // Type definitions.
 /**
@@ -74,6 +74,43 @@ async function isolationMode(extensionList, step=0) {
 
 
 /**
+ * Builds a grid of tiles showing each extension's icon and name.
+ * @param {TExtension[]} extensionList
+ * @returns {HTMLDivElement}
+*/
+function createExtensionTiles(extensionList) {
+  const extensionContainer = document.createElement('div');
+  extensionContainer.classList.add('extension-container');
+
+  extensionList.forEach(extension => {
+    const extensionDiv = document.createElement('div');
+    extensionDiv.classList.add('extension-item');
+    // Long names are cut off after two lines, show the full name on hover.
+    extensionDiv.title = extension.name;
+
+    const infoDiv = document.createElement('div');
+    infoDiv.classList.add('extension-info');
+
+    const iconDiv = document.createElement('div');
+    iconDiv.classList.add('extension-icon');
+    const iconImg = document.createElement('img');
+    iconImg.src = getIconUrl(extension);
+    iconImg.alt = '';
+    iconDiv.appendChild(iconImg);
+
+    const nameP = document.createElement('p');
+    nameP.classList.add('extension-name');
+    nameP.textContent = extension.name;
+
+    infoDiv.append(iconDiv, nameP);
+    extensionDiv.appendChild(infoDiv);
+    extensionContainer.appendChild(extensionDiv);
+  });
+
+  return extensionContainer;
+}
+
+/**
  * Returns boolean based on whether one of the extensions in are problematic for the user
  * @param {TExtension[]} firstHalf
  * @returns {boolean}
@@ -86,39 +123,7 @@ async function getUserFeedback(firstHalf) {
     dialogMessage.textContent = `These extensions have been enabled.\nAre you still having issues?`;
   }
 
-  // Create a container div to hold the extension information
-  const extensionContainer = document.createElement('div');
-  extensionContainer.classList.add('extension-container');
-
-  // Add individual divs for each extension with name and icon
-  firstHalf.forEach(extension => {
-    const extensionDiv = document.createElement('div');
-
-    // Create an img tag for the extension icon
-    extensionDiv.style.display = "flex"
-    extensionDiv.style.gap = "0.2em"
-    const iconImg = document.createElement('img');
-    iconImg.src = extension?.icons?.[0]?.url || "./images/chrome-32.png";
-    iconImg.alt = 'Extension Icon';
-
-    iconImg.style.width = "25px";
-    iconImg.style.height = "25px"
-
-
-    // Create a div to display the extension name
-    const nameDiv = document.createElement('div');
-    nameDiv.textContent = extension.name;
-
-    // Append the img and name divs to the extensionDiv
-    extensionDiv.appendChild(iconImg);
-    extensionDiv.appendChild(nameDiv);
-
-    // Append the extensionDiv to the extensionContainer
-    extensionContainer.appendChild(extensionDiv);
-  });
-
-  // Append the extensionContainer to the dialogMessage
-  dialogMessage.appendChild(extensionContainer);
+  dialogMessage.appendChild(createExtensionTiles(firstHalf));
 
   return new Promise((resolve) => {
     customDialog.style.display = "block";
@@ -160,6 +165,7 @@ const getAllExtensions = async () => {
 const revertEnabledExts = []
 
 isolationBtn.addEventListener("click", async () => {
+    document.body.classList.add("is-running")
     confirmYes.textContent = "Yes"
     isolationBtn.style.display = "none"
     checkboxContainer.style.display = "none";
@@ -188,29 +194,21 @@ isolationBtn.addEventListener("click", async () => {
       revertEnabledExts.push(...originalState);
     }
 
-    const spanExtensionResult = `<span>
-                            <p>The extension possibly causing issues is:
-                            <img src=${result?.icons[0]?.url || "./images/chrome-32.png"} width="25" height="25">
-                            <strong>${result?.name}</strong>
-                            </p>
-                        </span>`
-
-    const spanNoExtensionResult = `<span>
-                            <p>You do not have any extensions enabled, click the checkbox to include all extensions which may be disabled.
-                            </p>
-                        </span>`
-
     console.log("Isolation Mode complete.")
     console.log("Found problematic extension", result?.name)
 
     customDialog.style.display = "block";
-    confirmButtons.style.display = "flex"
+    confirmButtons.style.display = "none"
 
-    dialogMessage.innerHTML = `
-    <div>
-    ${result ? spanExtensionResult : spanNoExtensionResult}
-    </div>`
+    if (result) {
+      dialogMessage.textContent = "The extension possibly causing issues is:"
+      dialogMessage.appendChild(createExtensionTiles([result]))
+    }
+    else {
+      dialogMessage.textContent = "You do not have any extensions enabled, click the checkbox to include all extensions which may be disabled."
+    }
 
+    document.body.classList.remove("is-running")
     isolationBtn.style.display = "block"
     checkboxContainer.style.display = "flex";
     confirmYes.style.display = "none"
