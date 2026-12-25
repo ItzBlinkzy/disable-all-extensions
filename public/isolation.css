@@ -1,228 +1,191 @@
-/* Reset some default styles */
-@import url("https://fonts.googleapis.com/css?family=Roboto:400,500,700");
+/* Isolation page only. The look shared with index.html is in shared.css. */
 
-:root {
-  --primary-red: rgba(255, 8, 8, 0.781);
-  --primary-red-light: rgb(255, 71, 87);
-  --bg-color: rgba(255, 216, 216, 0.493);
-  --card-bg: rgba(255, 255, 255, 0.9);
+.whitelist-link {
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--red-dark);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+.whitelist-link:hover {
+  border-color: var(--red);
 }
 
-body {
-  font-family: "Roboto", sans-serif;
-  background-color: var(--bg-color);
-  font-size: 16px;
-  line-height: 1.5;
-  color: #333;
+/* While testing, show only the question. Leaving midway would keep extensions disabled. */
+.is-running .whitelist-link,
+.is-running .steps,
+.is-running .controls-container {
+  display: none;
 }
 
-header {
-  color: red;
-  padding: 1.5em;
+.top-bar {
+  min-height: 54px;
 }
 
-h1 {
-  font-size: 2rem;
-  color: var(--primary-red);
-  margin-bottom: 1.5rem;
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  list-style: none;
+  counter-reset: step;
 }
 
-main {
-  border-radius: 4px;
-  padding: 1.5em;
-  max-width: 800px;
+.steps li {
+  counter-increment: step;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--glass);
+  color: var(--muted);
+  font-size: 0.925rem;
 }
 
-p {
-  font-size: 1.1rem;
-  line-height: 1.5;
+.steps strong {
+  display: block;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.steps strong::before {
+  content: "0" counter(step);
+  margin-right: 0.5rem;
+  color: var(--red-dark);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 button {
-  background-color: #333;
-  color: #fff;
-  padding: 1rem 2rem;
-  border: none;
-  border-radius: 4px;
-  font-size: 1.1rem;
+  padding: 0.6rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 button:hover {
-  background-color: #555;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-}
-
-.info-card {
-  background-color: var(--card-bg);
-  border-radius: 8px;
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.info-card p + p {
-  margin-top: 0.75rem;
-}
-
-#isolation-btn {
-  background-color: var(--primary-red-light);
-  color: white;
-  padding: 0.75rem 1.5rem;
-  border: none;
-  border-radius: 6px;
-  font-size: 1rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  margin: 0;
-}
-
-#isolation-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 20px -10px rgba(200, 30, 30, 0.5);
 }
 
-#custom-dialog {
-  margin-top: 1rem;
-}
-
-#dialog-box {
-  background-color: var(--card-bg);
-  border-radius: 8px;
-  padding: 1.5rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.extension-container {
-  margin: 0.5rem 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.extension-container div {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem;
-  background-color: rgba(255, 255, 255, 0.5);
-  border-radius: 4px;
-  font-size: 0.95rem;
-}
-
-#confirm-buttons {
-  display: flex;
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-#confirm-yes, #confirm-no {
-  padding: 0.75rem 1.5rem;
-  border: none;
-  border-radius: 6px;
-  font-size: 1rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
+#isolation-btn,
 #confirm-yes {
-  background-color: var(--primary-red-light);
-  color: white;
+  background: var(--red-dark);
+  color: #fff;
 }
 
 #confirm-no {
-  background-color: #50565a;
-  color: white;
-}
-
-#confirm-yes:hover, #confirm-no:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-
-#dialog-message {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.checkbox-container {
-  margin: 0;
-}
-
-.modern-checkbox {
-  display: flex;
-  align-items: center;
-  position: relative;
-  cursor: pointer;
-  font-size: 0.95rem;
-  user-select: none;
-  gap: 0.75rem;
-}
-
-.modern-checkbox input {
-  position: absolute;
-  opacity: 0;
-  cursor: pointer;
-  height: 0;
-  width: 0;
-}
-
-.checkmark {
-  position: relative;
-  height: 20px;
-  width: 20px;
-  background-color: #fff;
-  border: 2px solid var(--primary-red-light);
-  border-radius: 4px;
-  transition: all 0.2s ease;
-}
-
-.modern-checkbox:hover input ~ .checkmark {
-  background-color: rgba(255, 71, 87, 0.1);
-}
-
-.modern-checkbox input:checked ~ .checkmark {
-  background-color: var(--primary-red-light);
-}
-
-.checkmark:after {
-  content: "";
-  position: absolute;
-  display: none;
-  left: 6px;
-  top: 2px;
-  width: 4px;
-  height: 9px;
-  border: solid white;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-
-.modern-checkbox input:checked ~ .checkmark:after {
-  display: block;
-}
-
-.label-text {
-  color: #333;
+  background: var(--toggle-off);
+  color: #fff;
 }
 
 .controls-container {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
-  margin: 1rem 0;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.modern-checkbox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.modern-checkbox input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.checkmark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--red-dark);
+  border-radius: 6px;
+  background: #fff;
+  transition: background 0.2s;
+}
+
+.checkmark::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  margin-top: -2px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.modern-checkbox input:checked + .checkmark {
+  background: var(--red-dark);
+}
+
+.modern-checkbox input:focus-visible + .checkmark {
+  outline: 2px solid var(--red-dark);
+  outline-offset: 2px;
+}
+
+#dialog-box {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+#dialog-message {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.extension-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+/* Yes / No stay in view when there are many extensions to list. */
+#confirm-buttons {
+  position: sticky;
+  bottom: 1rem;
+  display: flex;
+  gap: 0.75rem;
+  width: fit-content;
+  margin-top: 1rem;
+  padding: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--glass);
+  backdrop-filter: blur(24px);
+}
+
+#confirm-buttons button {
+  min-width: 6rem;
+}
+
+@media (max-width: 720px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
 }
